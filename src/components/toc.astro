@@ -1,0 +1,25 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+// Put each heading below the nearest top level heading before it.
+const { headings } = Astro.props;
+const depth = Math.min(...headings.map((heading) => heading.depth));
+const items: (MarkdownHeading & { children: MarkdownHeading[] })[] = [];
+for (const heading of headings) {
+  if (heading.depth === depth) items.push({ ...heading, children: [] });
+  else items.at(-1)?.children.push(heading);
+}
+---
+
+<ul>
+  {items.map((item) => (
+    <li>
+      <a href={`#${item.slug}`}>{item.text}</a>
+      {item.children.length > 0 && <Astro.self headings={item.children} />}
+    </li>
+  ))}
+</ul>

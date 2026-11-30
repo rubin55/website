@@ -1,0 +1,19 @@
+---
+import * as components from '../components';
+import * as layouts from '../layouts';
+import { getPosts, path } from '../posts';
+
+const posts = await getPosts();
+---
+
+<layouts.base>
+  {posts.map((post) => (
+    <article>
+      <header>
+        <h3><a href={path(post)}>{post.data.title}</a></h3>
+        <components.published post={post} />
+      </header>
+      <p>{post.data.description}</p>
+    </article>
+  ))}
+</layouts.base>
