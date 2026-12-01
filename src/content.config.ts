@@ -7,8 +7,8 @@ const kind = z.enum(['note', 'post']);
 
 // Tags an entry can have after the first tag.
 const tag = z.enum([
-  'scribble', 'command', 'howto', 'list', 'config', 'fix', 'idea', 'personal', 'secret',
-  'development', 'operations', 'music', 'guest', 'dutch',
+  'scribble', 'command', 'howto', 'list', 'config', 'fix', 'idea',
+  'personal', 'development', 'operations', 'music', 'guest', 'dutch',
 ]);
 
 const content = defineCollection({
