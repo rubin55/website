@@ -8,13 +8,7 @@ interface Props {
   description?: string;
 }
 
-// Use the last path segment as title when no title prop is given.
-// The home page has no segment and uses the site title.
-const name = Astro.url.pathname.split('/').filter(Boolean).pop();
-const {
-  title = name ? name[0].toUpperCase() + name.slice(1) : site.title,
-  description = site.description,
-} = Astro.props;
+const { title = site.title, description = site.description } = Astro.props;
 const fullTitle = title === site.title ? title : `${title} - ${site.title}`;
 const url = new URL(Astro.url.pathname, Astro.site);
 const image = new URL('/android-chrome-384x384.png', Astro.site);
@@ -26,7 +20,7 @@ const image = new URL('/android-chrome-384x384.png', Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="author" content={site.author.name} />
+    <meta name="author" content={site.author} />
     <link rel="canonical" href={url} />
     <link rel="alternate" type="application/atom+xml" title={site.title} href="/feed.xml" />
 

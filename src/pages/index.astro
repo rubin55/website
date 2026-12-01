@@ -1,19 +1,20 @@
 ---
 import * as components from '../components';
 import * as layouts from '../layouts';
-import { getPosts, path } from '../posts';
+import { getEntries, path } from '../posts';
 
-const posts = await getPosts();
+const entries = await getEntries();
 ---
 
 <layouts.base>
-  {posts.map((post) => (
+  {entries.map((entry) => (
     <article>
       <header>
-        <h3><a href={path(post)}>{post.data.title}</a></h3>
-        <components.published post={post} />
+        <h3><a href={path(entry)}>{entry.data.title}</a></h3>
+        <components.published post={entry} />
       </header>
-      <p>{post.data.description}</p>
+      <p>{entry.data.description}</p>
+      <p class="tags">{entry.data.tags.join(', ')}</p>
     </article>
   ))}
 </layouts.base>

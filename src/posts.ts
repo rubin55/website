@@ -1,13 +1,21 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
-// Date of the last change to a post.
-export const updated = (post: CollectionEntry<'posts'>) => post.data.updated ?? post.data.created;
+type Entry = CollectionEntry<'content'>;
 
-// All posts, most recently updated first.
-export async function getPosts() {
-  const posts = await getCollection('posts');
-  return posts.sort((a, b) => updated(b).valueOf() - updated(a).valueOf());
+// Date of the last change to an entry.
+export const updated = (entry: Entry) => entry.data.updated ?? entry.data.created;
+
+// All entries, most recently updated first.
+export async function getEntries() {
+  const entries = await getCollection('content');
+  return entries.sort((a, b) => updated(b).valueOf() - updated(a).valueOf());
 }
 
-// Public path of a post, same as on the old Jekyll site.
-export const path = (post: CollectionEntry<'posts'>) => `/blog/${post.id}/`;
+// All posts, which have "post" as the first tag.
+export async function getPosts() {
+  const entries = await getEntries();
+  return entries.filter((entry) => entry.data.tags[0] === 'post');
+}
+
+// Public path of an entry.
+export const path = (entry: Entry) => `/${entry.id}/`;

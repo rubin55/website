@@ -1,5 +1,5 @@
 ---
-type: post
+tags: [post, personal]
 title: Why I am getting a Framework
 description: I've been on a quest for a new personal computing device for a while now.
 created: 2023-06-01T14:28:00+02:00

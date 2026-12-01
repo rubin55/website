@@ -1,0 +1,26 @@
+---
+import { render } from 'astro:content';
+import * as components from '../components';
+import * as layouts from '../layouts';
+import { getEntries } from '../posts';
+
+export async function getStaticPaths() {
+  const entries = await getEntries();
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { title, description, toc } = entry.data;
+const { Content, headings } = await render(entry);
+---
+
+<layouts.base title={title} description={description}>
+  <article>
+    <header>
+      <h1>{title}</h1>
+      <components.published post={entry} />
+    </header>
+    {toc && <nav aria-label="Table of contents"><components.toc headings={headings} /></nav>}
+    <Content />
+  </article>
+</layouts.base>

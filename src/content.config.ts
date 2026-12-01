@@ -2,10 +2,15 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const posts = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/posts' }),
+// Tags an entry can have, posts also have "post" as the first tag.
+const tag = z.enum([
+  'scribble', 'command', 'howto', 'list', 'config', 'fix', 'idea', 'personal', 'secret',
+]);
+
+const content = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content' }),
   schema: z.object({
-    type: z.literal('post'),
+    tags: z.union([z.tuple([z.literal('post')], tag), z.array(tag)]),
     title: z.string(),
     description: z.string(),
     created: z.coerce.date(),
@@ -14,4 +19,4 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { posts };
+export const collections = { content };

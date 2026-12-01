@@ -1,5 +1,5 @@
 ---
-type: post
+tags: [post, personal]
 title: Reflecting on my 2023
 description: I figured I'd write a post about this last year, maybe to crystalize thoughts I've been having, and to help figure some things out for the times ahead.
 created: 2023-12-31T17:05:00+02:00

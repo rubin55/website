@@ -11,12 +11,12 @@ export const GET: APIRoute = async (context) => {
   const url = (path: string) => new URL(path, context.site).href;
   const latest = updated(posts[0]);
 
-  // Ids without the trailing slash, same as in the old Jekyll feed.
+  // Keep the ids of the old Jekyll feed, so readers see no duplicates.
   const entries = posts.map((post) => `
   <entry>
     <title>${escape(post.data.title)}</title>
     <link href="${url(path(post))}"/>
-    <id>${url(path(post).slice(0, -1))}</id>
+    <id>${url(`/blog/${post.id}`)}</id>
     <published>${post.data.created.toISOString()}</published>
     <updated>${updated(post).toISOString()}</updated>
     <summary>${escape(post.data.description)}</summary>
@@ -31,7 +31,7 @@ export const GET: APIRoute = async (context) => {
   <link href="${url('/')}"/>
   <id>${url('/feed.xml')}</id>
   <updated>${latest.toISOString()}</updated>
-  <author><name>${escape(site.author.name)}</name></author>
+  <author><name>${escape(site.author)}</name></author>
   <icon>${url('/android-chrome-192x192.png')}</icon>${entries.join('')}
 </feed>
 `);

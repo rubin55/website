@@ -1,5 +1,5 @@
 ---
-type: post
+tags: [post, personal, idea]
 title: What 2025 was and ideas for 2026
 description: What 2025 was like, and a few ideas that I will try to do in 2026.
 created: 2026-01-01T12:26:00+02:00
@@ -47,8 +47,8 @@ up my daughter for school or ballet.
 
 From how 2025 has felt, I have a few ideas about what to do different in 2026..
 
-[1]: /blog/running-arch-linux-on-the-framework-laptop-13
-[2]: /blog/reflecting-on-my-2023/#final-thoughts-lost-purpose
+[1]: /running-arch-linux-on-the-framework-laptop-13/
+[2]: /reflecting-on-my-2023/#final-thoughts-lost-purpose
 [3]: https://www.rust-lang.org/
 
 ## Ideas for 2026
