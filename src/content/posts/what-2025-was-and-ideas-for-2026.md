@@ -1,7 +1,8 @@
 ---
+type: post
 title: What 2025 was and ideas for 2026
 description: What 2025 was like, and a few ideas that I will try to do in 2026.
-date: 2026-01-01T12:26:00+02:00
+created: 2026-01-01T12:26:00+02:00
 ---
 
 ## What 2025 was

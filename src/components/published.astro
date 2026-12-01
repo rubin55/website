@@ -8,10 +8,10 @@ interface Props {
 }
 
 // Only mention the update when it was on a later day.
-const { date, updated } = Astro.props.post.data;
-const later = updated && formatDate(updated) !== formatDate(date);
+const { created, updated } = Astro.props.post.data;
+const later = updated && formatDate(updated) !== formatDate(created);
 ---
 
 <p>
-  Published <components.date date={date} />{later && <> (last updated <components.date date={updated} />)</>}
+  Published <components.date date={created} />{later && <> (last updated <components.date date={updated} />)</>}
 </p>

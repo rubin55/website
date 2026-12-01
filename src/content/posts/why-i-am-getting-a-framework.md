@@ -1,7 +1,8 @@
 ---
+type: post
 title: Why I am getting a Framework
 description: I've been on a quest for a new personal computing device for a while now.
-date: 2023-06-01T14:28:00+02:00
+created: 2023-06-01T14:28:00+02:00
 updated: 2023-06-02T19:15:00+02:00
 ---
 

@@ -1,7 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 // Date of the last change to a post.
-export const updated = (post: CollectionEntry<'posts'>) => post.data.updated ?? post.data.date;
+export const updated = (post: CollectionEntry<'posts'>) => post.data.updated ?? post.data.created;
 
 // All posts, most recently updated first.
 export async function getPosts() {

@@ -17,7 +17,7 @@ export const GET: APIRoute = async (context) => {
     <title>${escape(post.data.title)}</title>
     <link href="${url(path(post))}"/>
     <id>${url(path(post).slice(0, -1))}</id>
-    <published>${post.data.date.toISOString()}</published>
+    <published>${post.data.created.toISOString()}</published>
     <updated>${updated(post).toISOString()}</updated>
     <summary>${escape(post.data.description)}</summary>
     <content type="html">${escape(post.rendered?.html ?? '')}</content>

@@ -1,7 +1,8 @@
 ---
+type: post
 title: Plans and ideas for 2024
 description: A follow-up to my reflections on 2023, my plans and ideas for 2024.
-date: 2024-01-07T09:39:00+02:00
+created: 2024-01-07T09:39:00+02:00
 updated: 2024-01-07T22:47:00+02:00
 toc: true
 ---

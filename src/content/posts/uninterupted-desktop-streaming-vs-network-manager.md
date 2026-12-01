@@ -1,7 +1,8 @@
 ---
+type: post
 title: Uninterupted desktop streaming vs. NetworkManager
 description: For maybe more than a year (maybe two) I've been struggling with getting desktop streaming (i.e., from a Linux desktop client to a Windows or Linux host system) working flawlessly.
-date: 2024-02-29T12:59:00+02:00
+created: 2024-02-29T12:59:00+02:00
 updated: 2024-02-29T15:27:00+02:00
 toc: true
 ---
