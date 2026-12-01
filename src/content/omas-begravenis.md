@@ -3,7 +3,6 @@ tags: [post, personal, dutch]
 title: Omas begravenis
 description: The speech I gave at the funeral of my grandmother, with memories of her. Written in Dutch.
 created: 2022-01-03T13:23:52+02:00
-updated: 2026-06-25T18:09:09+02:00
 ---
 
 Mijn oma is overleden. En wij allen zijn hier samengekomen om elkaar te troosten

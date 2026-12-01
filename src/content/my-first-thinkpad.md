@@ -3,7 +3,6 @@ tags: [note, scribble, personal]
 title: My first ThinkPad
 description: The machine details and part numbers of my first ThinkPads, a T43 and an X60s.
 created: 2022-01-03T13:23:52+02:00
-updated: 2026-12-01T15:36:00+01:00
 ---
 
 **Machine Details:**

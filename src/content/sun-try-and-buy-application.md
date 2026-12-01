@@ -3,7 +3,6 @@ tags: [note, scribble, personal]
 title: Sun Try and Buy application
 description: The confirmation of my application for a Sun Ultra 20 M2 workstation in the Sun Try and Buy program.
 created: 2022-01-03T13:23:52+02:00
-updated: 2026-06-25T18:59:22+02:00
 ---
 
 Your Application for a Sun Ultra 20 M2 Workstation Has Been Received:

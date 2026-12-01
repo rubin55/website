@@ -3,7 +3,6 @@ tags: [note, command, operations]
 title: Setting up network bonding using NetworkManager CLI
 description: nmcli commands that create a network bond with two ports in balance-alb mode on RHEL, with DNS and gateway settings.
 created: 2022-01-03T13:23:52+02:00
-updated: 2026-12-01T15:36:00+01:00
 ---
 
 ```bash

@@ -3,7 +3,6 @@ tags: [note, command, howto, operations, dutch]
 title: VMware Horizon Linux setup
 description: How to install the VMware Horizon client on Linux, with library links, a desktop file, a URL handler and a hosts alias, and problems I found with a customer VDI. Written partly in Dutch.
 created: 2022-01-03T13:23:52+02:00
-updated: 2026-12-01T15:36:00+01:00
 ---
 
 (unpack all Horizon packages in /opt/vmware/horizon)

@@ -3,7 +3,6 @@ tags: [note, command, development]
 title: Rewriting Git author and committer history
 description: A git filter-branch command that changes the author and committer name and email of all commits.
 created: 2022-01-03T13:23:52+02:00
-updated: 2026-12-01T15:36:00+01:00
 ---
 
 ```bash

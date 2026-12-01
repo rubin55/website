@@ -3,7 +3,6 @@ tags: [note, command, operations]
 title: Mule on Docker notes
 description: A docker run command that starts a Mule runtime container with Anypoint and Nexus settings.
 created: 2022-01-03T13:23:52+02:00
-updated: 2026-12-01T15:36:00+01:00
 ---
 
 ```bash
