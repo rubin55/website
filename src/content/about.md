@@ -1,5 +1,5 @@
 ---
-tags: [personal]
+tags: [note, personal]
 title: About
 description: About Rubin Simons.
 created: 2017-07-28T15:19:00+02:00

@@ -1,0 +1,102 @@
+---
+tags: [note, list, personal]
+title: Completed games
+description: A list of the video games I have completed.
+created: 2022-01-03T13:23:52+02:00
+updated: 2026-06-25T18:09:01+02:00
+---
+
+- Advanced Busterhawk Gleylancer
+- Aero Fighters
+- Al'Qadim: The Genie's Curse
+- Aldynes: The Mission Code for Rage Crisis
+- Baldur's Gate: Dark Alliance
+- Baldur's Gate: Dark Alliance II
+- Baldur's Gate: Enhanced Edition
+- Baldur's Gate: Siege of Dragonspear
+- Breath of Fire
+- Brothers: A Tale of Two Sons
+- Castlevania
+- Castlevania II: Simon's Quest
+- Castlevania: Aria of Sorrow
+- Champions of Krynn
+- Day of the Tentacle
+- Dear Esther
+- Death Knights of Krynn
+- Deathtrack
+- Dishonored
+- Dragon Age II
+- Dragon Age: Origins
+- Dragon Quest
+- DuckTales: Remastered
+- DuckTales: The Quest for Gold
+- Eliza
+- Eternal Darkness: Sanity's Requiem
+- Eye of the Beholder
+- Eye of the Beholder II: The Legend of Darkmoon
+- Final Fantasy: Mystic Quest
+- Final Fantasy I
+- Final Fight
+- Forgotten Realms Unlimited Adventures
+- Forgotten Worlds
+- Future Wars
+- Heart of China
+- Heavy Rain
+- ICO
+- Indiana Jones and the Fate of Atlantis
+- Indiana Jones and the Last Crusade
+- King's Quest I: Quest for the Crown
+- King's Quest II: Romancing the Throne
+- King's Quest III: To Heir is Human
+- King's Quest IV: The Perils of Rosella
+- Laura Bow: The Colonel's Bequest
+- Legacy of Kain: Soul Reaver
+- Leisure Suit Larry I: In the Land of the Lounge Lizards
+- Leisure Suit Larry II: Looking for Love (in Several Wrong Places)
+- Leisure Suit Larry III: Passionate Patti in Pursuit of the Pulsating Pectorals
+- Lifeless Planet
+- Loom
+- Lunar: The Silver Star
+- Maniac Mansion
+- Metal Slug
+- Neverwinter Nights
+- Neverwinter Nights 2
+- New Super Mario Bros. U Deluxe
+- North & South
+- Onimusha: Warlords
+- Operation Stealth
+- Persian Gulf Inferno
+- Personal Nightmare
+- Pool of Radiance
+- Ports of Call
+- Resident Evil: Code Veronica
+- Rick Dangerous
+- Rick Dangerous 2
+- Rick Dangerous 2½
+- RiME
+- Rodland
+- Shadow Man
+- Shadow of Destiny
+- Sherlock Holmes: Nemesis
+- Sherlock Holmes: The Awakened
+- Sid Meier's Pirates!
+- Silent Hill
+- Silent Hill 2
+- Silent Hill 3
+- Space Quest I: The Sarien Encounter
+- Star Trek: Resurgence
+- Suikoden
+- Super Mario 3D World
+- Super Mario Bros.
+- Super Mario Odyssey
+- The Elder Scrolls IV: Oblivion
+- The Elder Scrolls V: Skyrim
+- The Invincible
+- The Legend of Kyrandia
+- The Secret of Monkey Island
+- The Shivah
+- The Witcher 3: Wild Hunt
+- Unavowed
+- Wolfenstein 3D
+- World Heroes
+- Zak McKracken and the Alien Mindbenders

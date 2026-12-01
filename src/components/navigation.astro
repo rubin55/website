@@ -1,8 +1,21 @@
 ---
 import * as icons from '../icons';
+import { getTags } from '../posts';
+
+// A link to all entries, then a link per tag.
+const links = [
+  { label: 'all', href: '/' },
+  ...(await getTags()).map((tag) => ({ label: tag, href: `/${tag}/` })),
+];
+const current = Astro.url.pathname;
 ---
 
 <nav>
+  <ul class="tags">
+    {links.map(({ label, href }) => (
+      <li><a href={href} aria-current={href === current ? 'page' : undefined}>{label}</a></li>
+    ))}
+  </ul>
   <a href="/" aria-label="Home"><icons.house aria-hidden="true" /></a>
   <a href="/about/" aria-label="About"><icons.user aria-hidden="true" /></a>
   <a href="/feed.xml" aria-label="Feed"><icons.rss aria-hidden="true" /></a>

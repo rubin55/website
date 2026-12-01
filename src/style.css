@@ -4,11 +4,30 @@
   font-family: sans-serif;
 }
 
-/* Site navigation icons in the upper right corner. */
+/* Site navigation, tags on the left and icons on the right. */
 body > nav {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
   gap: 1em;
+}
+
+/* Tag links, the current one underlined. */
+body > nav .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75em;
+  margin: 0 auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+body > nav .tags a {
+  color: inherit;
+  text-decoration: none;
+}
+
+body > nav .tags a[aria-current] {
+  text-decoration: underline;
 }
 
 article header :is(h1, h3) {
@@ -26,11 +45,14 @@ article header p {
   opacity: 0.7;
 }
 
-/* Tags below the description, a bit dimmer than the published line. */
-article .tags {
-  margin-block-start: 0;
+/* Tags, a bit dimmer than the published line. */
+.tags {
   font-size: 0.875em;
   opacity: 0.5;
+}
+
+article .tags {
+  margin-block-start: 0;
 }
 
 /* Configure light and dark codeblock themes. */

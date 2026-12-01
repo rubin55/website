@@ -1,5 +1,5 @@
 ---
-tags: [post, howto, config, command]
+tags: [post, howto, config, command, operations]
 title: Running Arch Linux on the Framework Laptop 13
 description: This article sums up why and how I run Arch Linux on my Framework Laptop 13.
 created: 2023-07-03T19:15:00+02:00

@@ -1,0 +1,26 @@
+---
+import * as components from '../components';
+import * as layouts from '../layouts';
+import { getEntries, getTags } from '../posts';
+
+export async function getStaticPaths() {
+  const entries = await getEntries();
+  const tags = await getTags();
+
+  // Tags and entries share the root, so a name can only be one of them.
+  const clash = tags.find((tag) => entries.some((entry) => entry.id === tag));
+  if (clash) throw new Error(`Path /${clash}/ is used by both an entry and a tag.`);
+
+  return tags.map((tag) => ({
+    params: { tag },
+    props: { entries: entries.filter((entry) => entry.data.tags.includes(tag)) },
+  }));
+}
+
+const { tag } = Astro.params;
+const { entries } = Astro.props;
+---
+
+<layouts.base title={tag}>
+  <components.entries entries={entries} />
+</layouts.base>

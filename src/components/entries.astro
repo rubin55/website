@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { path } from '../posts';
+import * as components from '.';
+
+interface Props {
+  entries: CollectionEntry<'content'>[];
+}
+
+const { entries } = Astro.props;
+---
+
+{entries.map((entry) => (
+  <article>
+    <header>
+      <h3><a href={path(entry)}>{entry.data.title}</a></h3>
+      <components.published post={entry} />
+    </header>
+    <p>{entry.data.description}</p>
+    <p class="tags">{entry.data.tags.join(', ')}</p>
+  </article>
+))}
