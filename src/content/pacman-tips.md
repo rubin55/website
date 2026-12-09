@@ -3,7 +3,7 @@ tags: [note, command, operations]
 title: Pacman tips
 description: Useful pacman commands. They find packages that are not in a repository, upgrade from one repository only, show package age and packager, remove orphans and clear the cache.
 created: 2024-05-04T12:56:50+02:00
-updated: 2026-07-09T16:19:34+02:00
+updated: 2026-12-09T21:22:26+01:00
 ---
 
 ```bash
@@ -24,4 +24,7 @@ pacman -Qtdq | sudo pacman -Rns -
 
 # Clear local package caches:
 sudo pacman -Scc
+
+# Clean up old packages in the package repository:
+paccache -rk1 -c ~/Packaging/Repository
 ```
