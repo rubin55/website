@@ -3,7 +3,7 @@ tags: [post, howto, config, command, operations]
 title: Running Arch Linux on the Framework Laptop 13
 description: This article sums up why and how I run Arch Linux on my Framework Laptop 13.
 created: 2023-07-03T19:15:00+02:00
-updated: 2026-12-18T02:06:59+01:00
+updated: 2026-12-18T12:47:51+01:00
 toc: true
 ---
 
@@ -152,7 +152,7 @@ before you run the command below. Steam needs both Vulkan drivers, and pacman
 can otherwise select drivers for a different GPU.
 
 ```bash
-pacman -S --needed acpi acpica acpid alacritty alsa-firmware alsa-tools alsa-ucm-conf alsa-utils ansible-lint ant antlr4 ardour ares-emu aribb25 arj autoconf automake aws-cli base-devel bash bash-language-server bc bear bind biome bison blender bluez-tools bower btop bubblewrap bun busted bustle calibre cameractrls carla cdemu-client cdemu-daemon cdrdao cdrtools chawan chntpw cifs-utils clang clinfo clojure cmake corkscrew cpio cppcheck cpupower ctags cue cups curl dash dconf-editor dcraw ddcutil debugedit delve deno desmume devtools direnv distrobox dive dmidecode dmraid dnsmasq docker docker-buildx docker-compose dockerfile-language-server dool dos2unix dosfstools doxygen drawio-desktop d-spy dvd+rw-tools dvisvgm editorconfig-checker editorconfig-core-c efibootmgr elixir emacs-wayland erlang eslint eslint-language-server ethtool evolution-data-server exfatprogs extra-cmake-modules fakeroot fastfetch fd fdupes file file-roller fio firefox flex fltk1.3 fontforge foomatic-db-engine foomatic-db-nonfree-ppds foomatic-db-ppds fractal freecad freetype2-demos fs-uae fs-uae-launcher furnace fwupd fzf gamemode gamescope gcc gdb gdm ghidra gimp git git-filter-repo github-cli git-lfs glab gnome-backgrounds gnome-browser-connector gnome-calculator gnome-characters gnome-control-center gnome-disk-utility gnome-extensions-app gnome-font-viewer gnome-logs gnome-session gnome-settings-daemon gnome-shell gnome-shell-extension-appindicator gnome-shell-extension-desktop-icons-ng gnome-shell-extensions gnome-system-monitor gnome-themes-extra gnome-tweaks gnupg gnuplot go google-cloud-cli gopls go-tools gparted gperf gradle groovy gtksourceview3 gtkwave guile gvfs gvfs-gphoto2 gvfs-mtp gvfs-nfs gvfs-smb handbrake harfbuzz-cairo hdparm helix helm hplip htop hunspell hunspell-de hunspell-en_gb hunspell-en_us hunspell-es_es hunspell-fr hunspell-nl i2c-tools ifuse img2pdf inetutils inkscape iperf3 iptables irssi iverilog iwd jekyll jfsutils jq jupyterlab jupyterlab-lsp jupyter-lsp jupyter-notebook just k9s kafka kddockwidgets kotlin ktlint kubeconform kubectl kubeseal leiningen lhasa libblockdev-crypto libblockdev-dm libblockdev-fs libblockdev-loop libblockdev-lvm libblockdev-mdraid libblockdev-mpath libblockdev-nvme libblockdev-part libblockdev-swap libebur128 libgoom2 libicns libindicator-gtk3 librashader librecad libreoffice-still libretro-beetle-pce libretro-beetle-psx-hw libretro-blastem libretro-core-info libretro-desmume libretro-dolphin libretro-flycast libretro-mame libretro-mgba libretro-mupen64plus-next libretro-nestopia libretro-picodrive libretro-ppsspp libretro-sameboy libretro-scummvm libretro-snes9x libtiger libva-utils libvirt libwebp-utils libxcrypt-compat linux-headers live-media lld lldb lm_sensors localsearch loupe lshw lsof lsscsi ltrace lua-language-server make mame mame-tools man-db mangohud man-pages markdownlint-cli mattermost-desktop maven mednafen mesa-demos mesa-utils meson mgba-qt minikube mitmproxy mokutil mono mono-msbuild moreutils mpv msr-tools mtools multipath-tools mupdf-tools mutter nasm nautilus nbd neovide neovim netbeans networkmanager-openvpn net-tools nfs-utils ninja nmap nodejs noto-fonts-emoji npm ntfs-3g nuget nvchecker nvme-cli nvtop openai-codex openbsd-netcat opencl-clhpp opencl-headers opencode openldap openssh openvpn osv-scanner pacman-contrib pacutils papers papirus-icon-theme patch patchelf pciutils pdfarranger perf perl perl-lwp-protocol-https perl-net-dbus perl-x11-protocol perl-yaml pinentry pipewire pipewire-alsa pipewire-jack pipewire-libcamera pipewire-pulse pipewire-v4l2 pkgconf postgresql powertop ppsspp prettier projectm protonmail-bridge psutils python python-pygobject-stubs python-huggingface-hub python-jsbeautifier python-jwcrypto python-kubernetes python-ldap python-netaddr python-numpy python-opengl python-patch-ng python-pip python-psutil python-pycryptodomex python-pylint python-pyopenssl python-pytest python-rope python-safetensors python-setuptools python-sphinx python-sphinx-autobuild python-sympy python-websockets python-wheel qbittorrent qjackctl qpwgraph qsynth qt5ct qt5-declarative qt5-tools qt5-wayland qt6ct qt6-multimedia-ffmpeg qt6-tools qt6-wayland quodlibet rabbitmq racket ranger realtime-privileges rebar3 rebuild-detector recode retroarch retroarch-assets-glui retroarch-assets-ozone ripgrep rlwrap rsync rtkit ruby ruby-base64 ruby-bigdecimal ruby-csv ruby-default-gems ruby-irb ruby-rake-compiler rustup samba sane sbctl sbt scons screen scummvm sdcc sdl2_mixer seahorse seatd sentry-cli shfmt signal-desktop simple-scan smartmontools smbclient snapshot snes9x-gtk sof-firmware sox speedtest-cli squashfs-tools steam step-ca step-cli stern strace stylua s-tui sudo syncthing sysdig sysprof sysstat tailwindcss-language-server taplo-cli tar terminus-font tesseract tesseract-data-eng tesseract-data-nld texinfo texlab texlive-basic texlive-bin texlive-fontsextra texlive-fontsrecommended texlive-latex texlive-latexextra texlive-latexrecommended texlive-pictures the_silver_searcher thunderbird tidy tinyxxd tmux tokei traceroute tree tree-sitter-cli ttf-ibm-plex ttf-nerd-fonts-symbols-mono ttf-ubuntu-font-family turbostat twine typescript typescript-language-server udftools udisks2-lvm2 unarchiver uncrustify unixodbc unzip urlwatch usbutils util-linux uucp valgrind valkey vdpauinfo vhba-module-dkms vice-sdl2 vkd3d vscode-css-languageserver vscode-html-languageserver vscode-json-languageserver vue-language-server vulkan-tools w3m wavemon wayland-utils wgetpaste whois wimlib wine wine-mono wireless-regdb wireless_tools wireplumber wireshark-cli wireshark-qt wl-clipboard wmctrl wol xcb-util-errors xchm xclip xdelta3 xdg-desktop-portal-gnome xdg-user-dirs-gtk xdg-utils xdotool xfsprogs xmlstarlet xorg-fonts-100dpi xorg-fonts-misc xorg-font-util xorg-mkfontscale xorg-server xorg-server-devel xorg-xauth xorg-xdpyinfo xorg-xdriinfo xorg-xev xorg-xfontsel xorg-xhost xorg-xinit xorg-xinput xorg-xkill xorg-xlsclients xorg-xprop xorg-xrandr xorg-xrdb xorg-xset xorg-xsetroot xorg-xvinfo xorg-xwayland xorg-xwininfo yarn yasm yq yt-dlp zbar zig zip zk zls zstd
+pacman -S --needed acpi acpica acpid alacritty alsa-firmware alsa-tools alsa-ucm-conf alsa-utils ansible-lint ant antlr4 ardour ares-emu aribb25 arj autoconf automake aws-cli base-devel bash bash-language-server bc bear bind biome bison blender bluez-tools bower btop bubblewrap bun busted bustle calibre cameractrls carla cdemu-client cdemu-daemon cdrdao cdrtools chawan chntpw cifs-utils clang clinfo clojure cmake corkscrew cpio cppcheck cpupower ctags cue cups curl dash dconf-editor dcraw ddcutil debugedit delve deno desmume devtools direnv distrobox dive dmidecode dmraid dnsmasq docker docker-buildx docker-compose dockerfile-language-server dool dos2unix dosfstools doxygen drawio-desktop d-spy dvd+rw-tools dvisvgm editorconfig-checker editorconfig-core-c efibootmgr elixir emacs-wayland erlang eslint eslint-language-server ethtool evolution-data-server exfatprogs extra-cmake-modules fakeroot fastfetch fd fdupes file file-roller fio firefox flex fltk1.3 fontforge foomatic-db-engine foomatic-db-nonfree-ppds foomatic-db-ppds fractal freecad freetype2-demos fs-uae fs-uae-launcher furnace fwupd fzf gamemode gamescope gcc gdb gdm ghidra gimp git git-filter-repo github-cli git-lfs glab gnome-backgrounds gnome-browser-connector gnome-calculator gnome-characters gnome-control-center gnome-disk-utility gnome-extensions-app gnome-font-viewer gnome-logs gnome-session gnome-settings-daemon gnome-shell gnome-shell-extension-appindicator gnome-shell-extension-desktop-icons-ng gnome-shell-extensions gnome-system-monitor gnome-themes-extra gnome-tweaks gnupg gnuplot go google-cloud-cli gopls go-tools gparted gperf gradle groovy gtksourceview3 gtkwave guile gvfs gvfs-gphoto2 gvfs-mtp gvfs-nfs gvfs-smb handbrake harfbuzz-cairo hdparm helix helm hplip htop hunspell hunspell-de hunspell-en_gb hunspell-en_us hunspell-es_es hunspell-fr hunspell-nl i2c-tools ifuse img2pdf inetutils inkscape iperf3 iptables irssi iverilog iwd jekyll jfsutils jq jupyterlab jupyterlab-lsp jupyter-lsp jupyter-notebook just k9s kafka kddockwidgets kotlin ktlint kubeconform kubectl kubeseal leiningen lhasa libblockdev-crypto libblockdev-dm libblockdev-fs libblockdev-loop libblockdev-lvm libblockdev-mdraid libblockdev-mpath libblockdev-nvme libblockdev-part libblockdev-swap libebur128 libgoom2 libicns libindicator-gtk3 librashader librecad libreoffice-still libretro-beetle-pce libretro-beetle-psx-hw libretro-blastem libretro-core-info libretro-desmume libretro-dolphin libretro-flycast libretro-mame libretro-mgba libretro-mupen64plus-next libretro-nestopia libretro-picodrive libretro-ppsspp libretro-sameboy libretro-scummvm libretro-snes9x libtiger libva-utils libvirt libwebp-utils libxcrypt-compat linux-headers live-media lld lldb lm_sensors localsearch loupe lshw lsof lsscsi ltrace lua-language-server make mame mame-tools man-db mangohud man-pages markdownlint-cli mattermost-desktop maven mednafen mesa-demos mesa-utils meson mgba-qt minikube mitmproxy mokutil mono mono-msbuild moreutils mpv msr-tools mtools multipath-tools mupdf-tools mutter nasm nautilus nbd neovide neovim netbeans networkmanager-openvpn net-tools nfs-utils ninja nmap nodejs noto-fonts-emoji npm ntfs-3g nuget nvchecker nvme-cli nvtop openai-codex openbsd-netcat opencl-clhpp opencl-headers opencode openldap openssh openvpn osv-scanner pacman-contrib pacutils papers papirus-icon-theme patch patchelf pciutils pdfarranger perf perl perl-lwp-protocol-https perl-net-dbus perl-x11-protocol perl-yaml pinentry pipewire pipewire-alsa pipewire-jack pipewire-libcamera pipewire-pulse pipewire-v4l2 pkgconf postgresql powertop ppsspp prettier projectm protonmail-bridge psutils python python-pygobject-stubs python-huggingface-hub python-jsbeautifier python-jwcrypto python-kubernetes python-ldap python-netaddr python-numpy python-opengl python-patch-ng python-pip python-psutil python-pycryptodomex python-pylint python-pyopenssl python-pytest python-rope python-safetensors python-setuptools python-sphinx python-sphinx-autobuild python-sympy python-websockets python-wheel qbittorrent qjackctl qpwgraph qsynth qt5ct qt5-declarative qt5-tools qt5-wayland qt6ct qt6-multimedia-ffmpeg qt6-tools qt6-wayland quodlibet rabbitmq racket ranger realtime-privileges rebar3 rebuild-detector recode retroarch retroarch-assets-glui retroarch-assets-ozone ripgrep rlwrap rsync rtkit ruby ruby-base64 ruby-bigdecimal ruby-csv ruby-default-gems ruby-irb ruby-rake-compiler rustup samba sane sbctl sbt scons screen scummvm sdcc sdl2_mixer seahorse seatd sentry-cli shfmt signal-desktop simple-scan smartmontools smbclient snapshot snes9x-gtk sof-firmware sox speedtest-cli squashfs-tools steam step-ca step-cli stern strace stylua s-tui sudo swtpm syncthing sysdig sysprof sysstat tailwindcss-language-server taplo-cli tar terminus-font tesseract tesseract-data-eng tesseract-data-nld texinfo texlab texlive-basic texlive-bin texlive-fontsextra texlive-fontsrecommended texlive-latex texlive-latexextra texlive-latexrecommended texlive-pictures the_silver_searcher thunderbird tidy tinyxxd tmux tokei traceroute tree tree-sitter-cli ttf-ibm-plex ttf-nerd-fonts-symbols-mono ttf-ubuntu-font-family turbostat twine typescript typescript-language-server udftools udisks2-lvm2 unarchiver uncrustify unixodbc unzip urlwatch usbutils util-linux uucp valgrind valkey vdpauinfo vhba-module-dkms vice-sdl2 vkd3d vscode-css-languageserver vscode-html-languageserver vscode-json-languageserver vue-language-server vulkan-tools w3m wavemon wayland-utils wgetpaste whois wimlib wine wine-mono wireless-regdb wireless_tools wireplumber wireshark-cli wireshark-qt wl-clipboard wmctrl wol xcb-util-errors xchm xclip xdelta3 xdg-desktop-portal-gnome xdg-user-dirs-gtk xdg-utils xdotool xfsprogs xmlstarlet xorg-fonts-100dpi xorg-fonts-misc xorg-font-util xorg-mkfontscale xorg-server xorg-server-devel xorg-xauth xorg-xdpyinfo xorg-xdriinfo xorg-xev xorg-xfontsel xorg-xhost xorg-xinit xorg-xinput xorg-xkill xorg-xlsclients xorg-xprop xorg-xrandr xorg-xrdb xorg-xset xorg-xsetroot xorg-xvinfo xorg-xwayland xorg-xwininfo yarn yasm yq yt-dlp zbar zig zip zk zls zstd
 ```
 
 ### Additionally install when you want to run virtual machines using KVM and Qemu
@@ -811,7 +811,7 @@ mkdir -p /etc/docker
 cat <<EOF > "/etc/docker/daemon.json"
 {
   "bip":"10.10.12.1/24",
-  "dns" : [ "10.12.1" ],
+  "dns" : [ "10.10.12.1" ],
   "firewall-backend": "nftables",
   "default-address-pools": [
     { "base": "10.10.13.0/24", "size": 24 },
@@ -826,6 +826,13 @@ cat <<EOF > "/etc/docker/daemon.json"
 EOF
 ```
 
+Docker's `nftables` backend requires IPv4 forwarding to be enabled explicitly:
+
+```bash
+echo 'net.ipv4.ip_forward = 1' > /etc/sysctl.d/99-ip-forward.conf
+sysctl --system
+```
+
 Enable docker with:
 
 ```bash
@@ -836,15 +843,14 @@ I use docker without any further adjustments.
 
 ### Libvirtd
 
-Enable `libvirtd` with:
+Enable monolithic `libvirtd` with:
 
 ```bash
-systemctl enable --now libvirtd.service virtnetworkd.socket virtnetworkd-ro.socket virtnetworkd-admin.socket
+systemctl enable --now libvirtd.service libvirtd.socket libvirtd-ro.socket libvirtd-admin.socket
 ```
 
-The extra `virtnetworkd` socket enables are because I noticed that only
-enabling `libvirtd.service` does not enable those, and they are needed when
-you interact with network settings, like when doing `virsh net-info default`.
+Do not enable the modular `virtnetworkd*.socket` units alongside `libvirtd`;
+`virtnetworkd.socket` conflicts with `libvirtd.socket` and stops it.
 
 Now add your user to the `libvirt` group, so it can interact with the service:
 
@@ -896,12 +902,12 @@ cat <<EOF > "/tmp/net-default.xml"
 </network>
 EOF
 
-virsh net-destroy default
-virsh net-undefine default
+virsh net-destroy default || true
+virsh net-undefine default || true
 virsh net-define /tmp/net-default.xml
 virsh net-autostart default
 virsh net-start default
-rm -qf /tmp/net-default.xml
+rm -f /tmp/net-default.xml
 ```
 
 ### OpenSSL
