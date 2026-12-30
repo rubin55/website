@@ -1,21 +1,17 @@
 ---
 tags: [post, howto, config, command, operations]
-title: Running Arch Linux on the Framework Laptop 13
-description: This article sums up why and how I run Arch Linux on my Framework Laptop 13.
-created: 2023-07-03T19:15:00+02:00
+title: Running Arch Linux on the Framework Laptop 13 Pro
+description: This article sums up how I run Arch Linux on my Framework Laptop 13 Pro.
+created: 2026-11-30T13:15:00+01:00
 updated: 2026-12-30T12:45:27+01:00
 toc: true
 ---
 
-This article sums up why and how I run Arch Linux on
-[my Framework Laptop 13](/why-i-am-getting-a-framework/), which I received
-on the 3rd of July 2023, and am still as of today happily using!
+This article sums up how I run Arch Linux on my Framework Laptop 13 Pro, which I
+received on the 29th of November 2026.
 
-I'm *extremely* impressed and very happy with this laptop - it is by far one of
-the best devices I've owned in a long time. It is near-silent, It uses ~5watts
-at idle, it's fast, it's sturdy and it looks good!
-
-This is going to be quite a long article, so here's a Table of Contents:
+I'm very happy with this laptop, it is a big improvement over my previous 
+non-pro Framework 13, which I have used heavily for about 3+ years.
 
 ## Why Arch Linux
 
@@ -78,25 +74,6 @@ which I packaged one already), I package it and publish it to AUR.
 The rest of this article is essentially a how-to with notes about what I run
 and install. Feel free to peruse and/or replay!
 
-## BIOS settings
-
-You can find the [BIOS guide](https://community.frame.work/t/bios-guide/4178)
-on the Framework community website. The only settings I changed were:
-
-  * CPU Configuration -> Boot Performance mode: **MAX BATTERY**
-  * CPU Configuration -> Intel Turbo Boost Max Technology 3.0: **DISABLED**
-  * Secure Boot -> Enforce Secure Boot: **DISABLED**
-
-The above causes the laptop to effectively run in a lower TDP setting. I think
-it goes from 28watts to 22watts. This has a dramatic effect on the battery life
-and thermals of the device. I don't want a wild beast that blasts the fans as
-soon as I type `ls`, so these settings are great for me. Did I mention the
-laptop performs really great with these settings?
-
-With the above and the settings I configure in TLP I get ~3watts idle with
-screen on normal brightness, Wi-Fi and Bluetooth enabled, and about ~45 celsius
-core temperatures.
-
 ## Basic installation
 
 Basically, [download](https://archlinux.org/download/) the ISO and follow the
@@ -108,10 +85,10 @@ opted to use `systemd-boot` as boot manager and either `systemd-networkd` or
 
 Whichever boot manager you use, you might want to set a few extra kernel
 parameters. I found the following additionals handle a bunch of stuff nicely
-on my Framework Laptop 13:
+on my Framework Laptop 13 Pro:
 
 ```
-acpi_mask_gpe=0x1A acpi_osi="!Windows 2020" libata.allow_tpm=1 mem_sleep_default=deep net.ifnames=0 nvme.noacpi=1 nvme_core.default_ps_max_latency_us=0 root=LABEL=LINUX rtc_cmos.use_acpi_alarm=1 rw split_lock_detect=off tpm_tis.interrupts=0
+net.ifnames=0 libata.allow_tpm=1 nvme_core.default_ps_max_latency_us=0 pcie_aspm=off split_lock_detect=off initcall_blacklist=simpledrm_platform_driver_init modprobe.blacklist=nvidiafb lsm=landlock,yama,safesetid
 ```
 
 ## Packages I install
@@ -246,37 +223,7 @@ And make sure you enable the service:
 systemctl enable --now fprintd
 ```
 
-To configure the fingerprint reader, I needed to upgrade the firmware. Version
-`01000320` is known to not work with Linux. In my case, I had to use an older
-version of `fwupd` (version 1.9.5 to be specific) - 1.9.10 did not work, but
-I've had a report recently (thanks, Jan Schoone) that `fwupd` version 1.9.13
-and possibly higher, does actually work these days (your milage may vary, etc).
-
-In any case, I followed the instructions [here](https://knowledgebase.frame.work/en_us/updating-fingerprint-reader-firmware-on-linux-for-13th-gen-and-amd-ryzen-7040-series-laptops-HJrvxv_za)
-to update to the required firmware version `01000330` to make the fingerprint
-reader work with Linux. Instructions below are based on the linked document:
-
-```bash
-# First downgrade fwupd...
-wget --continue https://archive.archlinux.org/packages/f/fwupd/fwupd-1.9.5-2-x86_64.pkg.tar.zst --output fwupd-1.9.5-2-x86_64.pkg.tar.zst
-pacman -U fwupd-1.9.5-2-x86_64.pkg.tar.zst
-# Get firmware file and install...
-wget --continue https://github.com/FrameworkComputer/linux-docs/raw/main/goodix-moc-609c-v01000330.cab --output goodix-moc-609c-v01000330.cab
-fwupdtool install --allow-reinstall --allow-older goodix-moc-609c-v01000330.cab
-```
-
-Note: There might be a transfer error mentioned at the end. This can be safely
-ignored. Reboot and start a fresh terminal and show the device:
-
-```bash
-fwupdmgr get-devices 1e8c8470-a49c-571a-82fd-19c9fa32b8c3
-```
-
-Note: The above command sometimes times out the first time it's run. Just run it
-again and you'll see some details about the fingerprint reader. Notably, the
-version should now be: `01000330`. You can now enroll fingerprints.
-
-If your fingerprint reader is working, you can continue to follow the steps
+You can continue to follow the steps
 [here](https://wiki.archlinux.org/title/Fprint) to set it up for usage.
 
 ### Additionally install on devices with Intel graphics
@@ -317,10 +264,7 @@ If you have an NVidia device instead, you might want these ones:
 pacman -S --needed cuda ffnvcodec-headers libva-nvidia-driver nvidia-cg-toolkit nvidia-settings nvidia-utils nvidia-open-dkms nvtop opencl-nvidia openssl-1.1 gst-plugins-bad python-pytorch-opt-cuda opencv-cuda python-opencv-cuda nsight-compute nsight-systems clpeak-cuda
 ```
 
-Note: The `openssl-1.1` package is a (missing) dependency for
-`libnvidia-pkcs11.so` contained in `nvidia-utils`.
-
-Note 2: The `opencv-cuda` and `python-opencv-cuda` packages replace the `opencv`
+Note: The `opencv-cuda` and `python-opencv-cuda` packages replace the `opencv`
 and `python-opencv` packages installed previously.
 
 ### Additionally install if you have a Razer device
@@ -910,56 +854,6 @@ virsh net-start default
 rm -f /tmp/net-default.xml
 ```
 
-### OpenSSL
-
-I did run into an issue connecting with older VPN environments related
-to OpenSSL 3.x disabling various legacy encapsulation and connection modes by
-default. The error you would see in such a case is:
-
-```
-Jul 31 20:26:38 FRAME openvpn[58956]: OpenSSL: error:11800071:PKCS12 routines::mac verify failure
-Jul 31 20:26:38 FRAME openvpn[58956]: OpenSSL: error:0308010C:digital envelope routines::unsupported
-Jul 31 20:26:38 FRAME openvpn[58956]: Decoding PKCS12 failed. Probably wrong password or unsupported/legacy encryption
-```
-
-Furthermore, when you are behind corporate proxies, you might also have
-difficulties passing through the corporate proxy without the settings
-`UnsafeLegacyRenegotiation` and `UnsafeLegacyServerConnect` (which were allowed
-by default on OpenSSL 1.x).
-
-To work-around these issues, I place a custom  `/etc/ssl/openssl.cnf`:
-
-```bash
-cp -n "/etc/ssl/openssl.cnf" "/etc/ssl/openssl.cnf.orig"
-cat <<EOF > "/etc/ssl/openssl.cnf"
-HOME = .
-openssl_conf = openssl_init
-
-[openssl_init]
-providers = provider_sect
-ssl_conf = ssl_sect
-
-[provider_sect]
-default = default_sect
-legacy = legacy_sect
-
-[default_sect]
-activate = 1
-
-[legacy_sect]
-activate = 1
-
-[ssl_sect]
-system_default = system_default_sect
-
-[system_default_sect]
-Options = UnsafeLegacyRenegotiation,UnsafeLegacyServerConnect
-EOF
-```
-
-> Note that I would only do the above if you need to interact with some old
-> legacy VPN stuff, or if you're behind moron-grade SSL-terminating proxies.
-
 ### NFSv4
 
 Enable `nfsv4` with:
@@ -1176,23 +1070,6 @@ Enable `cups` with:
 systemctl enable --now cups.socket
 ```
 
-I also don't want cups via `cups-browsed` to be able to auto-add printers, so I
-patch `/etc/cups/cups-browsed.conf` as follows:
-
-```diff
---- cups-browsed.conf.default	2023-08-29 09:57:47.157250003 +0200
-+++ cups-browsed.conf	2023-08-29 09:58:45.054108764 +0200
-@@ -53,7 +53,7 @@
- # BrowseLocalProtocols.
- # Can use DNSSD and/or CUPS and/or LDAP, or 'none' for neither.
-
--# BrowseProtocols none
-+BrowseProtocols none
-
-
- # Only browse remote printers (via DNS-SD or CUPS browsing) from
-```
-
 ### CDemu
 
 I  use `cdemu` and related `vhba` kernel module to emulate optical drives for
@@ -1364,7 +1241,7 @@ export PKG_ROOT="$HOME/Packaging"
 
 # Git clone the AUR packages.
 cd "$PKG_ROOT/Build"
-export GITREPOS="adwaita-qt-git aic94xx-firmware akku alass-git almond alsacap alsa-hdspeconf amethyst-mod-manager amiberry amitools android-studio ansible-language-server antigravity-cli appium ares-commander aseprite asm-lsp ast-firmware astrojs-language-server astrojs-ts-plugin audacious-gtk3 audacious-plugins-gtk3 aurutils awk-language-server azahar-git basedpyright basiliskii-git bgutil-ytdlp-pot-provider blastem-hg bluez-hcitool bochs bottles brscan4 brscan5 bundletool calibre-plugin-dedrm cdesktopenv-git chez-scheme claude-code clojure-lsp-bin cmake-format cmake-language-server codechecker computer-use-linux conan coursier cpp-jwt ctranslate2 ctranslate2-cuda cubeb davinci-resolve debtap dev-proxy diagnostic-languageserver displaylink dolphin-emu-git dosbox-x-git dotool dumpasn1 eclipse-platform eden-git elp evcxr_jupyter evdi-dkms-git exercism expert-git figma-linux-bin flow-bin flutterup flycast-git font-symbola fsautocomplete fuse-emulator fvs2 game-devices-udev gemrb ghcup-hs-bin gnome-shell-extension-blur-my-shell-git gnome-shell-extension-dash-to-dock-git gnome-shell-extension-hidetopbar-git gnome-shell-extension-paperwm-git gnome-shell-extension-stealmyfocus-git gnome-shell-extension-tiling-shell-git google-earth-pro gopher64-git groovy-language-server-git gtk2 harbor-cli helm-ls ibmcloud-cli imhex infer-bin jdk25-graalvm-bin jdk25-openj9-bin jdtls jira-cli kotlin-lsp-bin kubelogin lagrange leanux lemminx libbacktrace-git libchdr-git libpng12 libretro-beetle-cygne-git libretro-beetle-lynx-git libretro-beetle-ngp-git libretro-beetle-pcfx-git libretro-beetle-saturn-git libretro-bluemsx-git libretro-dosbox-pure-git libretro-fuse-git libretro-lrps2-git libretro-swanstation-git libretro-uae-git libretro-vice-git libspectrum libspng-git libwireplumber-4.0-compat license-wtfpl linux-tachyon logisim-evolution maki marksman-git marsdev-git mednaffe mei-amt-check-git metals mingw-w64-crt-msvcrt mingw-w64-gcc-msvcrt mingw-w64-headers-msvcrt mkinitcpio-firmware mksh momw-tools-pack-bin mongodb-bin mongosh-bin moonlight-qt-git ms-sys mutter-git nbdkit ncurses5-compat-libs neo4j-community neovim-symlinks nestopia netcoredbg networkmanager-iwd nvidia-patch-git nvim-mcp-git ocenaudio-bin openmsx openshift-client-bin openshift-developer-bin openshift-pipelines-bin openvpn-update-systemd-resolved pandoc-bin papirus-folders passmark-performancetest-bin patool pcsx2-git pcsx-redux-git pegasus-frontend-git perlnavigator plutosvg plutovg powercap pragmatapro-fonts prettier-plugin-java prettier-plugin-xml protonplus protontricks-git ps3-disc-dumper pupdate pvsneslib-git pwvucontrol python-accelerate python-auditok python-backoff python-bsdiff4 python-click-option-group python-diffusers python-einops python-enzyme python-faster-whisper python-ffsubsync python-fvs python-gguf-git python-knowit python-libloot python-m3u8 python-machine68k python-mkl python-opencensus python-orjson-git python-pathvalidate python-peft python-pluginbase python-pyqtdarktheme-fork python-pysdl2 python-pysubs2 python-python-ffmpeg python-rotary-embedding-torch python-setuptools-reproducible python-sounddevice python-steamgriddb python-tokenizers python-torchsde python-trakit python-trampoline python-transformers python-types-pyyaml python-uuid7 qadwaitadecorations-git qt5-gamepad qt5-location qt5-webchannel qt5-webengine qt5-websockets rabtap rapidyaml rar razer-cli rcu-bin regionset retro68-git roslyn-language-server rpcs3-git ruby-backport ruby-commander ruby-e2mmap ruby-jaro_winkler ruby-jekyll-include-cache ruby-jekyll-redirect-from ruby-jekyll-sitemap ruby-just-the-docs ruby-parlour ruby-reverse_markdown ruby-rubocop-yard ruby-solargraph ruby-sord ruby-yard-activesupport-concern ruby-yard-solargraph rusty-psn ryujinx-git sameboy sbom-tool scala-dotty scheme-langserver sedutil sheepshaver-git shellcheck-bin sigtop-git skyscraper-git snd-hdspe-dkms-git soapui softhsm-git sonarqube-cli stc-syncthing-git subliminal sunshine-git svelte-language-server-git swift-bin systemd-suspend-modules tidal-dl-ng tla-toolbox townsemu-git ttf-b612 ttf-ms-win11-base tvpaint-professional ungoogled-chromium upd72020x-fw usbtop uxplay v4l-utils-git vacuum vala-language-server vasm vbcc ventoy visual-studio-code-bin vita3k-git vkbasalt-cli vlink vmware-keymaps vmware-workstation vtsls vulkan-memory-allocator wd719x-firmware wibu-codemeter winetricks-git winexe witr xcursor-dmz xdg-terminal-exec-git xpadneo-dkms yaml-language-server-git y-cruncher ymir-emu-git zeal-git"
+export GITREPOS="adwaita-qt-git aic94xx-firmware akku alass-git almond alsacap alsa-hdspeconf amethyst-mod-manager amiberry amitools android-studio ansible-language-server antigravity-cli appium ares-commander aseprite asm-lsp ast-firmware astrojs-language-server astrojs-ts-plugin audacious-gtk3 audacious-plugins-gtk3 aurutils awk-language-server azahar-git basedpyright basiliskii-git bgutil-ytdlp-pot-provider blastem-hg bochs bottles brscan4 brscan5 bundletool calibre-plugin-dedrm cdesktopenv-git chez-scheme claude-code clojure-lsp-bin cmake-format cmake-language-server codechecker computer-use-linux conan coursier cpp-jwt ctranslate2 ctranslate2-cuda cubeb davinci-resolve debtap dev-proxy diagnostic-languageserver displaylink dolphin-emu-git dosbox-x-git dotool dumpasn1 eclipse-platform eden-git elp-bin evcxr_jupyter evdi-dkms-git exercism expert-git figma-linux-bin flow-bin flutterup flycast-git font-symbola fsautocomplete fuse-emulator fvs2 game-devices-udev gemrb ghcup-hs-bin gnome-shell-extension-blur-my-shell-git gnome-shell-extension-dash-to-dock-git gnome-shell-extension-hidetopbar-git gnome-shell-extension-paperwm-git gnome-shell-extension-stealmyfocus-git gnome-shell-extension-tiling-shell-git google-earth-pro gopher64-git groovy-language-server-git gtk2 harbor-cli helm-ls ibmcloud-cli imhex infer-bin jdk25-graalvm-bin jdk25-openj9-bin jdtls jira-cli kotlin-lsp-bin kubelogin lagrange leanux lemminx libbacktrace-git libchdr-git libpng12 libretro-beetle-cygne-git libretro-beetle-lynx-git libretro-beetle-ngp-git libretro-beetle-pcfx-git libretro-beetle-saturn-git libretro-bluemsx-git libretro-dosbox-pure-git libretro-fuse-git libretro-lrps2-git libretro-swanstation-git libretro-uae-git libretro-vice-git libspectrum libspng-git linux-tachyon logisim-evolution maki marksman-git marsdev-git mednaffe mei-amt-check-git metals mingw-w64-crt-msvcrt mingw-w64-gcc-msvcrt mingw-w64-headers-msvcrt mkinitcpio-firmware mksh momw-tools-pack-bin mongodb-bin mongosh-bin moonlight-qt-git ms-sys mutter-git nbdkit ncurses5-compat-libs neo4j-community nestopia netcoredbg networkmanager-iwd nvidia-patch-git nvim-mcp-git ocenaudio-bin openmsx openshift-client-bin openshift-developer-bin openshift-pipelines-bin openvpn-update-systemd-resolved pandoc-bin papirus-folders passmark-performancetest-bin patool pcsx2-git pcsx-redux-git pegasus-frontend-git perlnavigator plutosvg plutovg powercap pragmatapro-fonts prettier-plugin-java prettier-plugin-xml protonplus protontricks-git ps3-disc-dumper pupdate pvsneslib-git pwvucontrol python-accelerate python-apache-tvm-ffi python-auditok python-backoff python-bsdiff4 python-click-option-group python-diffusers python-einops python-enzyme python-faster-whisper python-ffsubsync python-ftfy python-fvs python-gguf-git python-kernels python-knowit python-libloot python-m3u8 python-machine68k python-mkl python-mktestdocs python-opencensus python-orjson-git python-peft python-pluginbase python-pyqtdarktheme-fork python-pysdl2 python-pysubs2 python-pytest-flask python-python-ffmpeg python-rfc3161-client python-rfc8785 python-rotary-embedding-torch python-setuptools-reproducible python-sigstore python-sigstore-models python-sigstore-rekor-types python-soco python-sounddevice python-steamgriddb python-tokenizers python-torchaudio python-torchsde python-trakit python-trampoline python-transformers python-tuf python-types-pyyaml python-uuid7 qadwaitadecorations-git qt5-gamepad qt5-location qt5-webchannel qt5-webengine qt5-websockets rabtap rapidyaml rar razer-cli rcu-bin regionset retro68-git roslyn-language-server rpcs3-git ruby-backport ruby-commander ruby-e2mmap ruby-jaro_winkler ruby-jekyll-include-cache ruby-jekyll-redirect-from ruby-jekyll-sitemap ruby-just-the-docs ruby-parlour ruby-reverse_markdown ruby-rubocop-yard ruby-solargraph ruby-sord ruby-yard-activesupport-concern ruby-yard-solargraph rusty-psn ryujinx-git sameboy sbom-tool scala-dotty scheme-langserver sedutil sheepshaver-git shellcheck-bin sigtop-git skyscraper-git snd-hdspe-dkms-git soapui softhsm-git sonarqube-cli stc-syncthing-git subliminal sunshine-git svelte-language-server-git swift-bin systemd-suspend-modules tidal-dl-ng tla-toolbox townsemu-git ttf-b612 ttf-ms-win11-base tvpaint-professional ungoogled-chromium upd72020x-fw usbtop uxplay v4l-utils-git vacuum vala-language-server vasm vbcc ventoy visual-studio-code-bin vita3k-git vkbasalt-cli vlink vmware-keymaps vmware-workstation vtsls vulkan-memory-allocator wd719x-firmware wibu-codemeter winetricks-git winexe witr xcursor-dmz xdg-terminal-exec-git xpadneo-dkms yaml-language-server-git y-cruncher ymir-emu-git zeal-git"
 for p in $GITREPOS; do git clone https://aur.archlinux.org/$p.git; done
 
 # Git clone my own packages that are not in AUR for various reasons.
@@ -1471,6 +1348,4 @@ come up cleanly, without errors or stalls.
 
 I've been using this setup for the last three years and it has been consistently
 great. I get good battery life, The fan almost never comes on, sleep and resume
-work reliably, bluetooth works with mouse, gamepad and headphones. I've bought a
-1TB USB SSD for one of the slots on which I installed Arch Linux; I then use the
-internal NVME for `/home`.
+work reliably, bluetooth works with mouse, gamepad and headphones.
